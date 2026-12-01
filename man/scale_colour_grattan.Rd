@@ -5,15 +5,19 @@
 \alias{scale_fill_grattan}
 \title{Scale constructor for grattan colours}
 \usage{
-scale_colour_grattan(palette = NULL, discrete = FALSE, reverse = FALSE, ...)
+scale_colour_grattan(palette = NULL, discrete = NULL, reverse = FALSE, ...)
 
-scale_fill_grattan(palette = NULL, discrete = FALSE, reverse = FALSE, ...)
+scale_fill_grattan(palette = NULL, discrete = NULL, reverse = FALSE, ...)
 }
 \arguments{
-\item{palette}{Character name of palette in \code{grattan_palettes}}
+\item{palette}{Character name of palette in \code{grattan_palettes}:
+\code{"graph"}, \code{"sequential"} or \code{"diverging"}. Defaults to
+\code{"graph"} for discrete scales and \code{"sequential"} for continuous
+scales.}
 
 \item{discrete}{Boolean indicating whether colour aesthetic is discrete or
-not}
+not. By default the scale is discrete, unless \code{palette} is
+\code{"sequential"} or \code{"diverging"}, which are continuous palettes.}
 
 \item{reverse}{Boolean indicating whether the palette should be reversed}
 
@@ -21,11 +25,18 @@ not}
 \code{\link[ggplot2]{scale_color_gradientn}}, used respectively when discrete is
 TRUE or FALSE}
 }
+\value{
+A ggplot2 scale.
+}
 \description{
 If you get an error about not enough colours, try a different palette (such
 as \code{graph}) or set \code{discrete = FALSE}. If you are plotting discrete colours
-and need more than 10 colours, then you will have to make your own palette using
+and need more than 9 colours, then you will have to make your own palette using
 \code{\link{make_grattan_pal}}.
+}
+\details{
+Discrete scales always use the \code{graph} palette, with colours in the
+order set by \code{\link{palette_order}}.
 }
 \section{Functions}{
 \itemize{
@@ -34,3 +45,17 @@ and need more than 10 colours, then you will have to make your own palette using
 \item \code{scale_fill_grattan()}: For fill scales
 
 }}
+\examples{
+library(ggplot2)
+
+# Discrete colours, in reverse order
+ggplot(mtcars, aes(x = wt, y = mpg, colour = factor(cyl))) +
+  geom_point() +
+  scale_colour_grattan(reverse = TRUE)
+
+# Continuous colours
+ggplot(mtcars, aes(x = wt, y = mpg, colour = hp)) +
+  geom_point() +
+  scale_colour_grattan(palette = "sequential")
+
+}

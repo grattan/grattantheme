@@ -1,3 +1,7 @@
+# grattantheme 1.7.3
+* `scale_colour_grattan()` and `scale_fill_grattan()` are now discrete by default. They are continuous if `palette` is `"sequential"` or `"diverging"`, which are continuous palettes, but `discrete = TRUE` or `FALSE` can still be set explicitly. Charts that use either scale on continuous data without setting `palette` or `discrete` now give a "Continuous values supplied to discrete scale" error; add `discrete = FALSE` to fix it. Charts that don't add either scale are unaffected.
+* `reverse = TRUE` now reverses the colours of discrete `scale_colour_grattan()` and `scale_fill_grattan()` scales. Previously it was silently ignored.
+
 # grattantheme 1.7.2
 * The save functions gain a `background` argument for box and grey charts:
   * `background = "box"` gives report charts (`normal`, `wholecolumn`, `fullpage`) and their Powerpoint versions the light orange background of a report box. Other chart formats stay with a white background.

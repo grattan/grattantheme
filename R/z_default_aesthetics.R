@@ -4,8 +4,8 @@ utils::globalVariables("vanilla_geom_aesthetics")
 #' A list of plot options reflecting the Grattan brand
 #'
 plot_opts_grattan <- list(
-  ggplot2.continuous.colour = scale_colour_grattan,
-  ggplot2.continuous.fill = scale_fill_grattan,
+  ggplot2.continuous.colour = function(...) scale_colour_grattan(discrete = FALSE, ...),
+  ggplot2.continuous.fill = function(...) scale_fill_grattan(discrete = FALSE, ...),
   ggplot2.discrete.colour = function() scale_colour_grattan(discrete = TRUE),
   ggplot2.discrete.fill = function() scale_fill_grattan(discrete = TRUE)
 )

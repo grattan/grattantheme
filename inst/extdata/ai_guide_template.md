@@ -379,6 +379,9 @@ Each colour has faded variants (1-8), e.g. `grattan_orange3`,
 If you need to create a manual colour palette, you can do as follows:
 
 ``` r
+# Discrete scales (the default), e.g. to reverse the colour order
+scale_fill_grattan(reverse = TRUE)
+
 # For continuous scales
 scale_colour_grattan(discrete = FALSE, palette = "sequential")
 scale_fill_grattan(discrete = FALSE, palette = "diverging")
