@@ -2,41 +2,50 @@
 #'
 #' If you get an error about not enough colours, try a different palette (such
 #' as \code{graph}) or set \code{discrete = FALSE}. If you are plotting discrete colours
-#' and need more than 10 colours, then you will have to make your own palette using
+#' and need more than 9 colours, then you will have to make your own palette using
 #' \code{\link{make_grattan_pal}}.
 #'
-#' @param palette Character name of palette in \code{grattan_palettes}
+#' Discrete scales always use the \code{graph} palette, with colours in the
+#' order set by \code{\link{palette_order}}.
+#'
+#' @param palette Character name of palette in \code{grattan_palettes}:
+#'   \code{"graph"}, \code{"sequential"} or \code{"diverging"}. Defaults to
+#'   \code{"graph"} for discrete scales and \code{"sequential"} for continuous
+#'   scales.
 #' @param discrete Boolean indicating whether colour aesthetic is discrete or
-#'   not
+#'   not. By default the scale is discrete, unless \code{palette} is
+#'   \code{"sequential"} or \code{"diverging"}, which are continuous palettes.
 #' @param reverse Boolean indicating whether the palette should be reversed
 #' @param ... Additional arguments passed to \code{\link[ggplot2]{discrete_scale}} or
 #'   \code{\link[ggplot2]{scale_color_gradientn}}, used respectively when discrete is
 #'   TRUE or FALSE
 #'
+#' @return A ggplot2 scale.
+#'
 #' @describeIn scale_colour_grattan For colour scales
+#'
+#' @examples
+#' library(ggplot2)
+#'
+#' # Discrete colours, in reverse order
+#' ggplot(mtcars, aes(x = wt, y = mpg, colour = factor(cyl))) +
+#'   geom_point() +
+#'   scale_colour_grattan(reverse = TRUE)
+#'
+#' # Continuous colours
+#' ggplot(mtcars, aes(x = wt, y = mpg, colour = hp)) +
+#'   geom_point() +
+#'   scale_colour_grattan(palette = "sequential")
 #'
 #' @export
 scale_colour_grattan <- function(
     palette = NULL,
-    discrete = FALSE,
+    discrete = NULL,
     reverse = FALSE,
     ...
 ) {
-  if (is.null(palette) && discrete) {
-    palette <- "graph"
-  }
-
-  if (is.null(palette) && !discrete) {
-    palette <- "sequential"
-  }
-
-  pal <- make_grattan_pal(palette = palette, reverse = reverse)
-
-  if (discrete) {
-    ggplot2::discrete_scale("colour", palette = make_grattan_pal_discrete, ...)
-  } else {
-    ggplot2::scale_color_gradientn(colours = pal(256L), ...)
-  }
+  build_grattan_scale("colour", palette = palette, discrete = discrete,
+                reverse = reverse, ...)
 }
 
 
@@ -46,24 +55,44 @@ scale_colour_grattan <- function(
 #'
 scale_fill_grattan <- function(
     palette = NULL,
-    discrete = FALSE,
+    discrete = NULL,
     reverse = FALSE,
     ...
 ) {
-  if (is.null(palette) && discrete) {
-    palette <- "graph"
+  build_grattan_scale("fill", palette = palette, discrete = discrete,
+                reverse = reverse, ...)
+}
+
+#' Build a grattan colour or fill scale
+#'
+#' @param aesthetic \code{"colour"} or \code{"fill"}.
+#'
+#' @noRd
+build_grattan_scale <- function(aesthetic, palette, discrete, reverse, ...) {
+  # The sequential and diverging palettes only have meaning on a continuous
+  # scale, so asking for one implies a continuous scale
+  if (is.null(discrete)) {
+    discrete <- is.null(palette) || identical(palette, "graph")
   }
 
-  if (is.null(palette) && !discrete) {
-    palette <- "sequential"
+  if (is.null(palette)) {
+    palette <- if (discrete) "graph" else "sequential"
   }
-
-  pal <- make_grattan_pal(palette = palette, reverse = reverse)
 
   if (discrete) {
-    ggplot2::discrete_scale("fill", palette =  make_grattan_pal_discrete, ...)
+    discrete_pal <- function(n) {
+      pal <- make_grattan_pal_discrete(n)
+      if (reverse) rev(pal) else pal
+    }
+    return(ggplot2::discrete_scale(aesthetic, palette = discrete_pal, ...))
+  }
+
+  colours <- make_grattan_pal(palette = palette, reverse = reverse)(256L)
+
+  if (aesthetic == "fill") {
+    ggplot2::scale_fill_gradientn(colours = colours, ...)
   } else {
-    ggplot2::scale_fill_gradientn(colours = pal(256L), ...)
+    ggplot2::scale_colour_gradientn(colours = colours, ...)
   }
 }
 
