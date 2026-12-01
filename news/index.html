@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">grattantheme</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.7.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.7.3</span>
       </span>
     </div>
 
@@ -51,6 +51,13 @@
 
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.7.3" id="grattantheme-173">grattantheme 1.7.3<a class="anchor" aria-label="anchor" href="#grattantheme-173"></a></h2>
+<ul><li>
+<code><a href="../reference/scale_colour_grattan.html">scale_colour_grattan()</a></code> and <code><a href="../reference/scale_colour_grattan.html">scale_fill_grattan()</a></code> are now discrete by default. They are continuous if <code>palette</code> is <code>"sequential"</code> or <code>"diverging"</code>, which are continuous palettes, but <code>discrete = TRUE</code> or <code>FALSE</code> can still be set explicitly. Charts that use either scale on continuous data without setting <code>palette</code> or <code>discrete</code> now give a “Continuous values supplied to discrete scale” error; add <code>discrete = FALSE</code> to fix it. Charts that don’t add either scale are unaffected.</li>
+<li>
+<code>reverse = TRUE</code> now reverses the colours of discrete <code><a href="../reference/scale_colour_grattan.html">scale_colour_grattan()</a></code> and <code><a href="../reference/scale_colour_grattan.html">scale_fill_grattan()</a></code> scales. Previously it was silently ignored.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.7.2" id="grattantheme-172">grattantheme 1.7.2<a class="anchor" aria-label="anchor" href="#grattantheme-172"></a></h2>
 <ul><li>The save functions gain a <code>background</code> argument for box and grey charts:
